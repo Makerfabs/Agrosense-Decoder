@@ -4,6 +4,11 @@ function Decoder(payload, port) {
     };
 
     var num = input.bytes[0] * 256 + input.bytes[1];
+
+    // Relay control is protected by the device firmware:
+    // the device executes relay ON/OFF commands only when the supply voltage
+    // is within 18.00V to 26.00V, inclusive. Commands received outside this
+    // range are ignored. The fields below only report the current relay states.
     var Relay_1 = input.bytes[2];
     var Relay_2 = input.bytes[3];
     var Relay_3 = input.bytes[4];
@@ -15,6 +20,8 @@ function Decoder(payload, port) {
     }
     temperature = temperature / 100.0;
 
+    // Device supply voltage in volts; the firmware uses this value to determine
+    // whether relay control is allowed.(18-26V)
     var pwr =  (input.bytes[8] * 256 + input.bytes[9])/100;
 
     var interval = (

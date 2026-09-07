@@ -2,6 +2,11 @@ function decodeUplink(input) {
     var bytes = input.bytes;
 
     var num = bytes[0] * 256 + bytes[1];
+
+    // Relay control is protected by the device firmware:
+    // the device executes relay ON/OFF commands only when the supply voltage
+    // is within 18.00V to 26.00V, inclusive. Commands received outside this
+    // range are ignored. The fields below only report the current relay states.
     var Relay_1 = bytes[2];
     var Relay_2 = bytes[3];
     var Relay_3 = bytes[4];
@@ -13,7 +18,9 @@ function decodeUplink(input) {
     }
     temperature = temperature / 100.0;
 
-    var pwr =  (bytes[8] * 256 + bytes[9])/100;
+    // Device supply voltage in volts; the firmware uses this value to determine
+    // whether relay control is allowed.(18-26V)
+    var pwr = (bytes[8] * 256 + bytes[9]) / 100;
 
     var interval = (
         bytes[10] * 16777216 +
