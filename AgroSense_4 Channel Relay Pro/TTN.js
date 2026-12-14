@@ -70,14 +70,10 @@ function decodeUplink(input) {
 // fPort 1   modification interval
 // Encoder function for port 1
 function Encoder(input) {
-    var minutes = input.minutes;
+    var seconds = Math.round(input.minutes * 60);
 
-    // Converting minutes to seconds
-    var seconds = minutes * 60;
-
-    // If the number of seconds is less than 300 seconds, set it to 300 seconds
-    if (seconds < 300) {
-        seconds = 300;
+    if (seconds < 10) {
+        seconds = 10;
     }
 
     var payload = [
